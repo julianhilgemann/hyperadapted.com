@@ -38,10 +38,13 @@ description: "One sentence for the card and the link preview."
 date: 2026-11-01
 category: Writing          # Generative Audiovisual | 3D Animation | Writing | Music
 image: /assets/projects/a-new-piece.webp   # optional, 16:9, under public/
+imageAlt: "What the image shows."          # optional, for screen readers
 href: https://medium.com/@hyperadapted/... # optional: link out instead of hosting it here
 ---
 
 The page, if it lives here.
 ```
+
+After adding or replacing an image, run `npm run images` and commit the result: it makes the smaller copies that phones download.
 
 With `href`, the card links straight to that post or video and no page is built here. See [AGENTS.md](AGENTS.md) for the full reference.
