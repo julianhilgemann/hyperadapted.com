@@ -13,17 +13,18 @@ import { EMAIL } from "../data/site";
      tighter below sm, so five channels fit a phone screen. -->
 <dialog
     id="follow-modal"
+    aria-labelledby="follow-modal-title"
     tabindex="-1"
     autofocus
     class="bg-transparent p-0 m-auto max-w-lg w-[calc(100%-2rem)] max-h-[calc(100dvh-2rem)] overflow-y-auto"
 >
     <div
-        class="panel bg-surface shadow-panel p-6 sm:p-10 relative overflow-hidden"
+        class="panel bg-surface shadow-panel p-5 sm:p-10 relative overflow-hidden"
     >
         <!-- Close Button -->
         <button
             id="close-follow-modal"
-            class="icon-btn absolute top-3 right-3 sm:top-4 sm:right-4"
+            class="icon-btn absolute top-2 right-2 sm:top-4 sm:right-4"
             aria-label="Close dialog"
         >
             <svg
@@ -45,7 +46,7 @@ import { EMAIL } from "../data/site";
         <!-- Content -->
         <div class="text-center">
             <!-- px clears the close button on both sides, so the title stays centred. -->
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3 sm:mb-4 px-8 text-ink-strong">Follow Hyperadapted</h2>
+            <h2 id="follow-modal-title" class="text-2xl sm:text-3xl font-bold tracking-tight mb-3 sm:mb-4 px-8 text-ink-strong">Follow Hyperadapted</h2>
             <p class="text-ink-muted mb-6 sm:mb-8 text-base sm:text-lg leading-relaxed">
                 New pieces land on these channels first. Pick the one that
                 suits how you like to read, watch or listen.
@@ -68,7 +69,7 @@ import { EMAIL } from "../data/site";
                             </span>
                             <span class="min-w-0">
                                 <span class="block font-semibold text-ink-strong">{social.name}</span>
-                                <span class="block text-sm text-ink-muted truncate">{social.note}</span>
+                                <span class="block text-sm leading-tight sm:leading-normal text-ink-muted">{social.note}</span>
                             </span>
                             <svg class="follow-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
                         </a>
@@ -95,9 +96,22 @@ import { EMAIL } from "../data/site";
         const track = (name: string, params: Record<string, string>) => typeof window.gtag === "function" && window.gtag("event", name, params);
 
         // Open
+        let opener: Element | null = null;
         triggers.forEach((trigger) => {
+            // The triggers are links in the markup; they open a dialog, so
+            // they are announced as buttons and answer to Space as well.
+            if (trigger instanceof HTMLAnchorElement) {
+                trigger.setAttribute("role", "button");
+                trigger.setAttribute("aria-haspopup", "dialog");
+                trigger.addEventListener("keydown", (e) => {
+                    if (e.key !== " ") return;
+                    e.preventDefault();
+                    trigger.click();
+                });
+            }
             trigger.addEventListener("click", (e) => {
                 e.preventDefault();
+                opener = trigger;
                 document.body.style.overflow = "hidden";
                 track("open_follow_modal", {
                     event_category: "engagement",
@@ -119,6 +133,10 @@ import { EMAIL } from "../data/site";
         // Handle all close events (button, backdrop, Escape key)
         dialog.addEventListener("close", () => {
             document.body.style.overflow = "";
+            // The browser hands focus back to the opener. The mobile menu's
+            // is gone by then (the menu closed as the dialog opened), so its
+            // toggle takes the focus instead of the top of the page.
+            if (opener?.closest("#mobile-menu")) document.getElementById("mobile-menu-toggle")?.focus();
         });
 
         // Close
@@ -196,6 +214,15 @@ import { EMAIL } from "../data/site";
             background-color var(--dur-base) var(--ease-out),
             border-color var(--dur-base) var(--ease-out),
             scale var(--dur-fast) var(--ease-out);
+    }
+    /* The narrowest screens give the arrow's room to the channel's note. */
+    @media (max-width: 479.98px) {
+        .follow-row {
+            grid-template-columns: auto 1fr;
+        }
+        .follow-arrow {
+            display: none;
+        }
     }
     @media (min-width: 640px) {
         .follow-row {
