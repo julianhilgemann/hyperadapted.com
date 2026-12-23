@@ -77,8 +77,9 @@ function heroIntro() {
  * The headline's last word takes turns: everything data can turn back into,
  * not only sound. Each word fades up into the slot as the last one lifts
  * away; the slot is sized to the widest (Hero.astro), so nothing around it
- * moves. Queried fresh, because reverting the split rebuilt the headline's
- * nodes.
+ * moves. The words fade by opacity alone, so a screen reader always finds the
+ * first one in the headline (the others are aria-hidden). Queried fresh,
+ * because reverting the split rebuilt the headline's nodes.
  */
 function cycleWords() {
     const slot = hero?.querySelector<HTMLElement>("[data-cycle]");
@@ -98,11 +99,11 @@ function cycleWords() {
         if (visible) {
             const out = items[current];
             current = (current + 1) % items.length;
-            gsap.to(out, { autoAlpha: 0, yPercent: -30, duration: 0.4, ease: "power2.in" });
+            gsap.to(out, { opacity: 0, yPercent: -30, duration: 0.4, ease: "power2.in" });
             gsap.fromTo(
                 items[current],
-                { autoAlpha: 0, yPercent: 30 },
-                { autoAlpha: 1, yPercent: 0, duration: 0.7, delay: 0.25, ease: "power3.out" },
+                { opacity: 0, yPercent: 30 },
+                { opacity: 1, yPercent: 0, duration: 0.7, delay: 0.25, ease: "power3.out" },
             );
         }
         gsap.delayedCall(CYCLE_HOLD, next);
@@ -118,7 +119,9 @@ function heroExit() {
     // reads as the page slipping, so there it only fades, locked to the scroll.
     gsap.to(content, {
         y: finePointer ? -60 : 0,
-        autoAlpha: 0,
+        // Not autoAlpha: the headline and its button stay in the tab order and
+        // readable to a screen reader after the reader has scrolled past.
+        opacity: 0,
         ease: "none",
         scrollTrigger: { trigger: hero, start: "top top", end: "bottom 25%", scrub: finePointer ? 0.5 : true },
     });

@@ -21,7 +21,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: rgb(var(--color-background));
     color: rgb(var(--color-ink));
   }
@@ -33,6 +32,13 @@
   ::selection {
     background-color: rgb(var(--color-primary) / 0.35);
     color: rgb(var(--color-ink-strong));
+  }
+
+  /* A jump to a section glides, unless the reader asked for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   /* One focus ring for everything a keyboard can reach. */

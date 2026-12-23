@@ -86,7 +86,7 @@ The page ships as text and still frames, which is also the reduced-motion versio
 
 `src/data/socials.ts` is the one list: footer icons, the follow dialog, About's strands and link cards, and the CTA's icon row all read it, in its order. Marks are Simple Icons 16.35.0 paths. The Medium URL could not be verified from a script (Cloudflare); the others resolve. `src/data/site.ts` holds the email and `mainSite(placement)`, the utm-tagged link to julianhilgemann.com.
 
-There is no contact button: the nav's orbiting action is **Follow**, and it, the footer's "Contact" and the CTA all open `FollowModal.astro` (any element with `.js-open-follow`, which the dialog's script gives the button role and the Space key; `data-location` names the placement in the `open_follow_modal` analytics event, and each channel click sends `follow_channel`).
+There is no contact button: the nav's orbiting action is **Follow**, and it, the footer's "Contact" and the CTA all open `FollowModal.astro` (any `<button type="button" aria-haspopup="dialog">` with `.js-open-follow`, never a link; `data-location` names the placement in the `open_follow_modal` analytics event, and each channel click sends `follow_channel`).
 
 ## Design system
 
@@ -107,7 +107,7 @@ The one deliberate difference: the hero's cycling words are orange (`from-primar
 
 ## Analytics and the cookie banner
 
-`GA_ID` in `Layout.astro` is the Hyperadapted GA4 property (`G-504TW02WH9`, separate from julianhilgemann.com's). gtag.js loads on every page with Consent Mode defaults denied; accepting in the Klaro banner grants analytics storage. The follow dialog sends `open_follow_modal` and `follow_channel` events. Klaro loads from jsDelivr and `src/styles/klaro.css` restyles it on the tokens (it must keep `top: auto`).
+`GA_ID` in `Layout.astro` is the Hyperadapted GA4 property (`G-504TW02WH9`, separate from julianhilgemann.com's). gtag.js loads on every page with Consent Mode defaults denied; accepting in the Klaro banner grants analytics storage. The follow dialog sends `open_follow_modal` and `follow_channel` events. Klaro loads from jsDelivr and `src/styles/klaro.css` restyles it on the tokens (it must keep `top: auto`); `src/scripts/cookie-dialog.ts`, the main site's, adds the Escape key, a Tab loop and the return of focus its settings dialog lacks.
 
 ## Not carried over from julianhilgemann.com
 

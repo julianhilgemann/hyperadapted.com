@@ -17,13 +17,14 @@ import { socials } from "../data/socials";
             Follow along. New work lands here first.
         </h2>
         <div data-reveal class="flex flex-col items-center gap-8">
-            <a
-                href="#"
+            <button
+                type="button"
+                aria-haspopup="dialog"
                 class="btn btn-primary orbit-ring js-open-follow"
                 data-location="follow-cta"
             >
                 Follow Hyperadapted
-            </a>
+            </button>
             <ul class="flex gap-3" aria-label="Channels">
                 {
                     socials.map((social) => (

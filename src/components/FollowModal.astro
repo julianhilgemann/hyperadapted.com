@@ -98,17 +98,6 @@ import { EMAIL } from "../data/site";
         // Open
         let opener: Element | null = null;
         triggers.forEach((trigger) => {
-            // The triggers are links in the markup; they open a dialog, so
-            // they are announced as buttons and answer to Space as well.
-            if (trigger instanceof HTMLAnchorElement) {
-                trigger.setAttribute("role", "button");
-                trigger.setAttribute("aria-haspopup", "dialog");
-                trigger.addEventListener("keydown", (e) => {
-                    if (e.key !== " ") return;
-                    e.preventDefault();
-                    trigger.click();
-                });
-            }
             trigger.addEventListener("click", (e) => {
                 e.preventDefault();
                 opener = trigger;
