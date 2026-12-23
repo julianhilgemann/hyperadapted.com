@@ -262,6 +262,21 @@ const order = [3, 2, 1, 0];
         fill: rgb(var(--color-ink-muted));
         transition: fill 0.3s ease;
     }
+    /* Drawn this small, the labels grow against the figure to stay readable;
+       the shift keeps them centred on their dots. They may run past the
+       viewBox (overflow is visible), into the empty side of the card. */
+    @media (max-width: 1023.98px) {
+        .anatomy-label text {
+            font-size: 22px;
+            transform: translateY(3px);
+        }
+    }
+    @media (max-width: 1023.98px) and (max-height: 760px) {
+        .anatomy-label text {
+            font-size: 31px;
+            transform: translateY(6px);
+        }
+    }
     .anatomy-label-dot {
         fill: rgb(var(--color-contrast) / 0.5);
     }

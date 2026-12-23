@@ -4,6 +4,7 @@ description: "Real-time audiovisual pieces built in TouchDesigner: a Bundesbank 
 date: 2026-11-05
 category: Generative Audiovisual
 image: /assets/projects/touchdesigner-works.webp
+imageAlt: "Stills from eight TouchDesigner pieces in a grid, from a yellow-green dot spiral and blue filaments to a spectrogram and a white burst of light."
 ---
 
 Where [Datapipe](/projects/datapipe) renders a finished video, these pieces run live. Each one is a TouchDesigner network that listens to something (a track, a microphone, a camera, a data series) and draws the picture while it plays. All of them are standalone projects in [av-td-works on GitHub](https://github.com/julianhilgemann/av-td-works), most with a moving preview in their README.

@@ -11,7 +11,9 @@ import { categoryNames } from "../data/categories";
  *                  mark, no page is built here, and the body can stay empty.
  *
  * `image` is a path under public/ (e.g. /assets/projects/cover.webp), 16:9.
- * Without one, the card draws a cover in the category's tone.
+ * Without one, the card draws a cover in the category's tone. `imageAlt` says
+ * what it shows, for the project's own page; on a card, where the title sits
+ * right beside it, the cover stays decorative.
  */
 const projects = defineCollection({
     type: "content",
@@ -21,6 +23,7 @@ const projects = defineCollection({
         date: z.coerce.date(),
         category: z.enum(categoryNames),
         image: z.string().optional(),
+        imageAlt: z.string().optional(),
         href: z.string().url().optional(),
         draft: z.boolean().default(false),
     }),

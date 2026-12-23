@@ -21,7 +21,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: rgb(var(--color-background));
     color: rgb(var(--color-ink));
   }
@@ -33,6 +32,13 @@
   ::selection {
     background-color: rgb(var(--color-primary) / 0.35);
     color: rgb(var(--color-ink-strong));
+  }
+
+  /* A jump to a section glides, unless the reader asked for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   /* One focus ring for everything a keyboard can reach. */
@@ -389,6 +395,15 @@ body::before {
   line-height: 1.8;
   color: rgb(var(--color-ink-muted));
 }
+/* From tablets up the column is the full `measure`, where 18px ran to 85
+   characters a line; the step up to 20px (what About's prose takes too) brings
+   it back under 80. */
+@media (min-width: 768px) {
+  .project-body {
+    font-size: 1.25rem;
+    line-height: 1.7;
+  }
+}
 .project-body > * + * {
   margin-top: 1.25em;
 }
@@ -405,7 +420,7 @@ body::before {
 }
 .project-body h3 {
   margin-top: 1.75em;
-  font-size: 1.125rem;
+  font-size: 1em;
 }
 .project-body h2 + *,
 .project-body h3 + * {
@@ -425,9 +440,11 @@ body::before {
     color var(--dur-fast) var(--ease-out),
     text-decoration-color var(--dur-fast) var(--ease-out);
 }
-.project-body a:hover {
-  color: rgb(var(--tone));
-  text-decoration-color: rgb(var(--tone));
+@media (hover: hover) and (pointer: fine) {
+  .project-body a:hover {
+    color: rgb(var(--tone));
+    text-decoration-color: rgb(var(--tone));
+  }
 }
 .project-body ul,
 .project-body ol {

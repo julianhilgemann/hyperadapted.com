@@ -4,6 +4,7 @@ description: "A drone instrument in the making: a generative aurora, nudged by r
 date: 2026-11-06
 category: Generative Audiovisual
 image: /assets/projects/worldtable.webp
+imageAlt: "The browser sketch: an all-sky dome with a red and green aurora curtain across it, readouts and controls on the right, and the magnetogram below."
 ---
 
 Worldtable is a plug-in (VST3, AU and Standalone) that plays Earth's magnetic field as the sun shakes it. It is a drone first: load it, press nothing, and it plays, slowly and without repeating, for as long as you let it. Under the sound runs a simple model of the aurora, pulled along by what magnetometers and solar-wind satellites actually measured, and that one model is heard, drawn as the sky above Alaska and sent on to TouchDesigner. It is a work in progress, built in the open on [GitHub](https://github.com/julianhilgemann/worldtable-vst).

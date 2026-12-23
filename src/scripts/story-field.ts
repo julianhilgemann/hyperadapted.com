@@ -50,13 +50,16 @@ function drawOn(tl: gsap.core.Timeline, el: SVGGeometryElement, at: number, dura
     );
 }
 
-/** A loop that fires every `min`–`max` seconds for as long as the figure lives. */
+/**
+ * A loop that fires every `min`–`max` seconds for as long as the figure lives.
+ * One call that restarts itself, not a chain of new ones: `whileVisible` holds
+ * on to what this returns, and could not pause a call it has never seen.
+ */
 function everyFewSeconds(fn: () => void, min: number, max: number) {
-    const tick = () => {
+    const call: gsap.core.Tween = gsap.delayedCall(gsap.utils.random(min, max), () => {
         fn();
-        call = gsap.delayedCall(gsap.utils.random(min, max), tick);
-    };
-    let call = gsap.delayedCall(gsap.utils.random(min, max), tick);
+        call.delay(gsap.utils.random(min, max)).restart(true);
+    });
     return call;
 }
 

@@ -11,6 +11,7 @@ import { url } from "../lib/url";
 // in two columns rather than leave a gap.
 const latest = (await getProjects()).slice(0, 3);
 const latestCols = latest.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
+const coverSizes = `(min-width: 768px) ${latest.length >= 3 ? "22rem" : "34rem"}, calc(100vw - 4rem)`;
 ---
 
 <Layout
@@ -27,7 +28,7 @@ const latestCols = latest.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
         <div class="page-container w-full">
             <div class="md:flex md:items-end md:justify-between md:gap-12 mb-head">
                 <h2 data-reveal-lines class="text-h2 text-ink-strong">Latest</h2>
-                <p data-reveal class="mt-5 md:mt-0 md:text-right max-w-xl text-lg text-ink-muted leading-relaxed">
+                <p data-reveal class="mt-5 md:mt-0 max-w-xl text-lg text-ink-muted leading-relaxed">
                     Pieces that run live in TouchDesigner, and pieces
                     rendered from the music in Blender.
                 </p>
@@ -37,7 +38,7 @@ const latestCols = latest.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
                 {
                     latest.map((project) => (
                         <li>
-                            <ProjectCard project={project} />
+                            <ProjectCard project={project} sizes={coverSizes} />
                         </li>
                     ))
                 }

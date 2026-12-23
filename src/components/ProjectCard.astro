@@ -8,10 +8,12 @@
 // an `image`, the cover is a field in that tone with the category's mark.
 //
 //   featured  spans the grid's two columns, cover beside the text from lg
+import ProjectTitle from "./ProjectTitle.astro";
 import SocialIcon from "./SocialIcon.astro";
 import { categories } from "../data/categories";
 import { socialFor } from "../data/socials";
 import { projectHref, formatDate, type Project } from "../lib/projects";
+import { imageAttrs } from "../lib/images.mjs";
 import { url } from "../lib/url";
 
 interface Props {
@@ -19,9 +21,16 @@ interface Props {
     featured?: boolean;
     /** The heading level of the title, so a card fits the page outline. */
     as?: "h2" | "h3";
+    /** How wide the cover is drawn (the `sizes` attribute). The default fits /projects. */
+    sizes?: string;
 }
 
-const { project, featured = false, as: Heading = "h3" } = Astro.props;
+const {
+    project,
+    featured = false,
+    as: Heading = "h3",
+    sizes = "(min-width: 1024px) 34rem, calc(100vw - 4rem)",
+} = Astro.props;
 const { title, description, date, category, image, href } = project.data;
 const { tone, icon } = categories[category];
 const social = href ? socialFor(href) : undefined;
@@ -44,11 +53,12 @@ const label = href ? (social ? `${social.verb} ${social.name}` : "Open") : "Read
         {
             image ? (
                 <img
-                    src={url(image)}
+                    {...imageAttrs(image, url)}
+                    sizes={sizes}
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-slow"
+                    class="w-full h-full object-cover [@media(hover:hover)]:opacity-70 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-slow"
                 />
             ) : (
                 <span class="cover-art" aria-hidden="true">
@@ -59,12 +69,12 @@ const label = href ? (social ? `${social.verb} ${social.name}` : "Open") : "Read
     </span>
 
     <div class:list={["flex flex-col flex-1 p-card", featured && "lg:p-10 lg:justify-center"]}>
-        <p class="eyebrow eyebrow-tone flex-wrap gap-y-1">
-            <span class="whitespace-nowrap">{category}</span>
-            <span class="eyebrow-rule"></span>
-            <time class="whitespace-nowrap" datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+        <Heading class="text-h3 text-ink-strong mb-1.5"><ProjectTitle title={title} /></Heading>
+        <p class="meta mb-3">
+            <span>{category}</span>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
         </p>
-        <Heading class="text-h3 text-ink-strong mt-3 mb-2">{title}</Heading>
         <p class="text-ink-muted leading-relaxed">{description}</p>
 
         <p class="project-links">
@@ -109,10 +119,6 @@ const label = href ? (social ? `${social.verb} ${social.name}` : "Open") : "Read
         width: clamp(3rem, 18%, 5rem);
         height: auto;
     }
-    .group:hover .cover-art {
-        opacity: 1;
-    }
-
     /* Pushed to the foot of the card, so the links line up across a row. */
     .project-links {
         display: flex;
@@ -145,14 +151,18 @@ const label = href ? (social ? `${social.verb} ${social.name}` : "Open") : "Read
         transition: translate var(--dur-base) var(--ease-out);
     }
 
-    .group:hover .project-link-arrow {
-        translate: 2px 0;
-    }
-    .group:hover .project-link-arrow.is-out {
-        translate: 2px -2px;
-    }
-
+    /* Only where there is a pointer: a touch screen would keep a tapped card
+       in its hover state. */
     @media (hover: hover) and (pointer: fine) {
+        .group:hover .cover-art {
+            opacity: 1;
+        }
+        .group:hover .project-link-arrow {
+            translate: 2px 0;
+        }
+        .group:hover .project-link-arrow.is-out {
+            translate: 2px -2px;
+        }
         .group:hover .project-link {
             color: rgb(var(--tone));
         }

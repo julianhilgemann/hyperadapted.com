@@ -45,7 +45,7 @@ const imageURL = new URL(url(image), Astro.site);
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
@@ -198,3 +198,7 @@ const imageURL = new URL(url(image), Astro.site);
 		<FollowModal />
 	</body>
 </html>
+
+<script>
+	import "../scripts/cookie-dialog";
+</script>

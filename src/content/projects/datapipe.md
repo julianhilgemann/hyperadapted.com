@@ -4,6 +4,7 @@ description: "One command turns a song into a finished YouTube Short: the music 
 date: 2026-10-24
 category: 3D Animation
 image: /assets/projects/datapipe.webp
+imageAlt: "Diagram of how Datapipe makes a Short: audio, stems, MIDI or a preset go in on the left, pass through analysis, Blender, encoding and checks, and come out as an MP4 on the right."
 ---
 
 Datapipe takes a piece of music and returns a finished 9:16 Short, ready for YouTube, with no editing in between. The sound is measured frame by frame (loudness, hits, frequency bands, sections), and each measurement drives one part of a neon tunnel in Blender: its lights, its colour, the speed of the flight. The picture can only move when the music does.

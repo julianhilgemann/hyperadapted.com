@@ -18,7 +18,7 @@ const year = new Date().getFullYear();
             href={mainSite("footer")}
             target="_blank"
             rel="noopener noreferrer"
-            class="arrow-link group tone-info"
+            class="arrow-link group tone-info py-1 -my-1"
         >
             <span class="text-ink-strong group-hover:text-info transition-colors"
                 >Professional output: Julian Hilgemann</span
@@ -29,7 +29,7 @@ const year = new Date().getFullYear();
     <div class="flex flex-col md:flex-row justify-between items-center gap-6">
         <!-- Row 1: Social Icons (src/data/socials.ts) -->
         <div
-            class="flex gap-4 order-1 md:flex-1 md:justify-start w-full justify-center"
+            class="flex gap-5 order-1 md:flex-1 md:justify-start w-full justify-center"
         >
             {
                 socials.map((social) => (
@@ -37,7 +37,7 @@ const year = new Date().getFullYear();
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="text-ink-muted hover:text-primary transition-colors"
+                        class="p-2.5 -m-2.5 text-ink-muted hover:text-primary transition-colors"
                     >
                         <span class="sr-only">{social.name}</span>
                         <SocialIcon social={social} />
@@ -52,25 +52,26 @@ const year = new Date().getFullYear();
         >
             <a
                 href={url("/impressum")}
-                class="hover:text-primary hover:underline underline-offset-4 transition-colors"
+                class="py-1 -my-1 hover:text-primary hover:underline underline-offset-4 transition-colors"
                 >Imprint</a
             >
             <a
                 href={url("/datenschutz")}
-                class="hover:text-primary hover:underline underline-offset-4 transition-colors"
+                class="py-1 -my-1 hover:text-primary hover:underline underline-offset-4 transition-colors"
                 >GDPR</a
             >
             <button
                 type="button"
                 onclick="window.klaro && window.klaro.show()"
-                class="hover:text-primary hover:underline underline-offset-4 cursor-pointer transition-colors"
+                class="py-1 -my-1 hover:text-primary hover:underline underline-offset-4 cursor-pointer transition-colors"
             >
                 Cookies
             </button>
-            <a
-                href="#"
-                class="hover:text-primary hover:underline underline-offset-4 js-open-follow transition-colors"
-                data-location="footer-link">Contact</a
+            <button
+                type="button"
+                aria-haspopup="dialog"
+                class="py-1 -my-1 hover:text-primary hover:underline underline-offset-4 js-open-follow transition-colors"
+                data-location="footer-link">Contact</button
             >
         </div>
 
