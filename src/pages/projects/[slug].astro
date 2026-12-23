@@ -2,8 +2,10 @@
 import Layout from "../../layouts/Layout.astro";
 import MotionIntro from "../../components/MotionIntro.astro";
 import FollowCTA from "../../components/FollowCTA.astro";
+import ProjectTitle from "../../components/ProjectTitle.astro";
 import { getProjects, formatDate, type Project } from "../../lib/projects";
 import { categories } from "../../data/categories";
+import { imageAttrs } from "../../lib/images.mjs";
 import { url } from "../../lib/url";
 
 // A page for every project hosted here. Projects with an `href` live on
@@ -16,7 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props as { project: Project };
-const { title, description, date, category, image } = project.data;
+const { title, description, date, category, image, imageAlt } = project.data;
 const { tone } = categories[category];
 const { Content } = await project.render();
 ---
@@ -32,12 +34,12 @@ const { Content } = await project.render();
 
     <article class:list={["page-container pb-section", `tone-${tone}`]}>
         <header class="max-w-3xl mb-12 md:mb-16">
-            <p data-intro data-intro-fade class="eyebrow eyebrow-tone flex-wrap gap-y-1 mb-6">
-                <span class="whitespace-nowrap">{category}</span>
-                <span class="eyebrow-rule"></span>
-                <time class="whitespace-nowrap" datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+            <h1 data-page-title data-intro class="text-h2 text-ink-strong mb-3"><ProjectTitle title={title} /></h1>
+            <p data-intro data-intro-fade class="meta mb-6">
+                <span>{category}</span>
+                <span class="meta-sep" aria-hidden="true"></span>
+                <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
             </p>
-            <h1 data-page-title data-intro class="text-h2 text-ink-strong mb-6">{title}</h1>
             <p data-intro data-intro-fade class="text-lead text-ink-muted">{description}</p>
         </header>
 
@@ -46,8 +48,10 @@ const { Content } = await project.render();
                 <img
                     data-intro
                     data-intro-fade
-                    src={url(image)}
-                    alt=""
+                    {...imageAttrs(image, url)}
+                    sizes="(min-width: 992px) 56rem, calc(100vw - 4rem)"
+                    alt={imageAlt ?? ""}
+                    fetchpriority="high"
                     class="w-full max-w-4xl aspect-[16/9] object-cover rounded-card border border-line mb-12 md:mb-16"
                 />
             )

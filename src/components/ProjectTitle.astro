@@ -1,0 +1,11 @@
+---
+// A project's title with its hyphenated words kept whole: balanced over two
+// lines, "Audio-reactive" would otherwise break at its hyphen.
+interface Props {
+    title: string;
+}
+
+const parts = Astro.props.title.split(/(\S+-\S+)/).filter(Boolean);
+---
+
+{parts.map((part) => (/\S-\S/.test(part) ? <span class="whitespace-nowrap">{part}</span> : part))}
