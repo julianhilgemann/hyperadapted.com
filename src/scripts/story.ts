@@ -49,19 +49,22 @@ function chapters() {
         };
 
         // Built paused, so every `from` claims its hidden state now and no
-        // chapter flashes before the reader gets to it.
+        // chapter flashes before the reader gets to it. Hidden by opacity
+        // alone, not autoAlpha: `visibility: hidden` would take the chapters
+        // still ahead out of the tab order and away from screen readers.
+        // Tabbing to a chapter's link scrolls it in, which starts it.
         const tl = gsap.timeline({ paused: true, onComplete: goLive });
 
         // The card arrives first, and everything else rides in on top of it.
         // A rise, no scale: scaling a card this wide pulled its headline
         // sideways and re-rendered the text as it settled.
-        if (card) tl.from(card, { y: 56, autoAlpha: 0, duration: 0.8, ease: "power3.out" }, 0);
-        if (marker) tl.from(marker, { autoAlpha: 0, x: -14, duration: 0.5, ease: "power2.out" }, 0.12);
-        if (title) gsap.set(title, { autoAlpha: 0 });
+        if (card) tl.from(card, { y: 56, opacity: 0, duration: 0.8, ease: "power3.out" }, 0);
+        if (marker) tl.from(marker, { opacity: 0, x: -14, duration: 0.5, ease: "power2.out" }, 0.12);
+        if (title) gsap.set(title, { opacity: 0 });
         if (body) {
-            tl.from(body.children, { autoAlpha: 0, y: 14, duration: 0.5, stagger: 0.1, ease: "power2.out" }, 0.38);
+            tl.from(body.children, { opacity: 0, y: 14, duration: 0.5, stagger: 0.1, ease: "power2.out" }, 0.38);
         }
-        if (link) tl.from(link, { autoAlpha: 0, y: 10, duration: 0.45, ease: "power2.out" }, 0.6);
+        if (link) tl.from(link, { opacity: 0, y: 10, duration: 0.45, ease: "power2.out" }, 0.6);
 
         // The figure starts while the card is still sliding and is done just
         // after it settles.

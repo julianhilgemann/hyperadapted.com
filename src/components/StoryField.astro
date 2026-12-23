@@ -372,18 +372,20 @@ const loop = (() => {
                             </g>
                         )),
                     )}
-                    {layers.map((name, i) => (
-                        <text
-                            data-f="layer-tag"
-                            x="12"
-                            y={[240, 158, 76][i]}
-                            class="story-field-tag"
-                            fill="currentColor"
-                            opacity="0.4"
-                        >
-                            {name}
-                        </text>
-                    ))}
+                    <g class="story-field-tags">
+                        {layers.map((name, i) => (
+                            <text
+                                data-f="layer-tag"
+                                x="12"
+                                y={[240, 158, 76][i]}
+                                class="story-field-tag"
+                                fill="currentColor"
+                                opacity="0.6"
+                            >
+                                {name}
+                            </text>
+                        ))}
+                    </g>
                 </g>
             )
         }
@@ -526,9 +528,34 @@ const loop = (() => {
 
     .story-field-tag {
         font-family: var(--font-mono);
-        font-size: 9px;
-        letter-spacing: 0.12em;
+        font-size: 12px;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
+    }
+
+    /* On a small screen the drawing shrinks below its own type size, so the
+       layer names grow against it, and step out to the left to stay clear of
+       the nodes. The step is on their group: GSAP moves the names themselves. */
+    @media (max-width: 1023.98px) {
+        .story-field svg {
+            overflow: visible;
+        }
+        .story-field-tag {
+            font-size: 14px;
+            letter-spacing: 0.06em;
+        }
+        .story-field-tags {
+            transform: translateX(-10px);
+        }
+    }
+
+    @media (max-width: 1023.98px) and (max-height: 760px) {
+        .story-field-tag {
+            font-size: 20px;
+        }
+        .story-field-tags {
+            transform: translateX(-52px);
+        }
     }
 
     .story-field-value {
